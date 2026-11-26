@@ -11,17 +11,17 @@ const routes: Route[] = [
   {
     to: "/",
     icon: TbMap,
-    label: "map",
+    label: "Mapa",
   },
   {
     to: "/people",
     icon: TbUsers,
-    label: "people",
+    label: "Participantes",
   },
   {
     to: "/stations",
     icon: TbBusStop,
-    label: "stations",
+    label: "Líneas",
   },
 ];
 
@@ -75,9 +75,12 @@ const Layout = () => {
   return (
     <>
       <DarkThemeToggle className="absolute top-4 right-4 z-40 bg-secondary-50 dark:bg-secondary-900" />
-      <main className="relative w-screen min-h-[100dvh] overflow-hidden grid grid-rows-[1fr,auto] bg-secondary-50 dark:bg-secondary-900 text-secondary-900 dark:text-secondary-50 pb-10">
+      <main className="relative grid min-h-[100dvh] w-full grid-rows-[1fr,auto] overflow-x-hidden bg-secondary-50 pb-10 text-secondary-900 dark:bg-secondary-900 dark:text-secondary-50">
         <Outlet />
-        <ul className="flex justify-center p-2  w-full bg-secondary-50 dark:bg-secondary-900 fixed bottom-0 left-0 ">
+        <ul
+          aria-label="Navegación principal"
+          className="fixed bottom-0 left-0 flex w-full justify-center bg-secondary-50 p-2 dark:bg-secondary-900"
+        >
           {routes.map((k, i) => {
             return <NavItem {...k} key={i} idx={i} amount={routes.length} />;
           })}

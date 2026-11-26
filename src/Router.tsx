@@ -10,19 +10,19 @@ export const Router = () => {
   return (
     <BrowserRouter basename="/">
       <Routes>
-        <Route path="" element={<Layout />}>
-          <Route path="" element={<HomePage />} />
+        <Route path="/" element={<Layout />}>
+          <Route index element={<HomePage />} />
           <Route path="people" element={<PeoplePage />} />
-          <Route path="people/:id" element={<PeopleDetailPage />} />{" "}
+          <Route path="people/:id" element={<PeopleDetailPage />} />
           <Route path="stations" element={<StationsPage />} />
           <Route
             path="*"
             element={
               <div className="grid h-full place-items-center gap-2 p-10">
                 <div className="justify-center flex items-center flex-col gap-4">
-                  <h1 className="text-3xl font-bold">404</h1>
+                  <h1 className="text-3xl font-bold">Página no encontrada</h1>
                   <Link to="/" className={buttonVariants()}>
-                    Go Home
+                    Volver al mapa
                   </Link>
                 </div>
               </div>
